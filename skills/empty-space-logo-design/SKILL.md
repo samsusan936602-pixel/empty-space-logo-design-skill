@@ -11,6 +11,8 @@ description: Use when researching or refining minimalist brand marks, meaningful
 
 开始画之前，从[六个观察实验](references/field-notes.md)中选一个能推翻当前想法的测试。已有选稿时，优先检查必须保留的关系。
 
+需要自己的模型、聊天交换、选稿锁定或离线导出时，按[制作手册](references/studio.md)使用 [logo.py](scripts/logo.py)。只安装技能时，在技能目录用 `scripts/logo.py`，依赖与演示另从仓库取得。先展示实图再选，未经授权不发送材料。
+
 ## 先确定当前任务
 
 - 以用户最新明确指令为准。用户说“从零、之前不考虑”时，清除旧方向和旧禁止项。未被撤销且不冲突的品牌名称、业务等事实可保留；配色、参考对象等出现冲突时以新指令为准，不机械继承旧项目。

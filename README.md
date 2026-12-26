@@ -6,6 +6,10 @@ Inspired by publicly discussed ideas of emptiness, naturalness and sensory desig
 
 这个 skill 关注三个问题：为什么是这个形、空白在表达什么、它放到真实环境里是否成立。它不预设朱红、宣纸、梅花、字母或固定笔画数量，也不把“大师风格”当作万能提示词。
 
+[用自己的模型开始](skills/empty-space-logo-design/references/studio.md) · [虚构短渡简报](examples/ferry/brief.json) · [离线手绘三稿](examples/ferry/drafts.json)
+
+![渡间三稿、大图与小尺寸和反白对照](examples/ferry/compare.png)
+
 ## 能做什么
 
 - 阅读真实网页、配色、字体和品牌资料，形成可执行的设计简报。
