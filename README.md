@@ -1,63 +1,52 @@
-# 留白 Logo 设计 Skill
+# 留白 Logo 设计 · Empty Space
 
-**Empty Space Logo Design** — 为 Codex 等支持文件型 skill 的助手提供一套以品牌语境、负形与感知为核心的原创 Logo 设计流程。
+[English tutorial](README.en.md)　**[下载 ZIP](https://github.com/samsusan936602-pixel/empty-space-logo-design-skill/archive/refs/heads/main.zip) → 全部解压 → 双击 [studio.html](studio.html)**。无需 Python、账号或密钥。GitHub 展示源码，请打开本地文件。
 
-Inspired by publicly discussed ideas of emptiness, naturalness and sensory design, including Kenya Hara's published work. This is an independent practical synthesis, not an official or complete Kenya Hara methodology.
+![接页四稿，书签从无到长再收短，下排为反白](examples/relay/compare.png)
 
-这个 skill 关注三个问题：为什么是这个形、空白在表达什么、它放到真实环境里是否成立。它不预设朱红、宣纸、梅花、字母或固定笔画数量，也不把“大师风格”当作万能提示词。
+**接页**　上一位读者把书签留给下一位。哪一张既有书签，又留得住纸？这是虚构旧书交换架的练习。实际大小 ![24 像素](examples/relay/mark-24.png)　[取 B 稿 SVG](examples/relay/mark.svg) · [命令行、模型设置与安装](RUN.md) · [试验记录](VALIDATION.md)
 
-[用自己的模型开始](skills/empty-space-logo-design/references/studio.md) · [虚构短渡简报](examples/ferry/brief.json) · [离线手绘三稿](examples/ferry/drafts.json)
+## 从你的需求开始
 
-![渡间三稿、大图与小尺寸和反白对照](examples/ferry/compare.png)
+1. 填品牌原名、谁在什么尺寸看、值得保留的一个动作。可把下面三行分别放进三个框。只填获准分享的内容。
+2. 点「生成提示词」，保存 brief.json。检查后复制给自己的聊天模型。将回复从 [ 到 ] 整段粘回，点「查看校样」。想先试操作，可点首页「试用示例」，那是手绘渡口，文件带 sample-。
+3. 先看 16、24、32 像素和反白，再展开「构思与误读」。两稿都差就走下一节。点「锁定 B」只代表你选了本轮 B。保存 drafts.json，记下字母，分别选墨色、反白，下载 SVG 和所需尺寸的透明 PNG。把小图放回实际按钮再决定。
+4. 发现问题就写下「24px 时右页像两座楼，保留左页，只缩短书签」，点「生成校样建议」。检查其中的路径再决定是否复制给模型。返回输入会解锁，替换原数组再比较。先另存旧稿，刷新会清空页面。恢复时用「已有 JSON，直接校样」粘回保存的数组，重新锁稿。
 
-## 能做什么
+~~~text
+接页
+社区旧书交换架，24px 借阅按钮与书袋印章
+上一位把书签留给下一位。保留展开的书和右页书签，书签底端 y 至少 50，下方至少留 12 格纸面。
+~~~
 
-- 阅读真实网页、配色、字体和品牌资料，形成可执行的设计简报。
-- 将空、减法、自然与材料感知转化为原创形式判断。
-- 生成有实质差异的概念，处理选稿、反馈和小幅精修。
-- 检查小尺寸、负形、透明底及网页等实际应用。
-- 区分公开来源、用户偏好和独立推导，保留交付与发布的授权边界。
+## 模型反复画不好，就让它只选一个字母
 
-它不是自动生成网站、商业 Logo SaaS 或特定模型的客户端，不包含用户品牌素材、书籍扫描或他人商标包。
+只差格式时试一次「保留构思，只回两项 JSON 数组。每项仅含 idea、risk、path 三个非空字符串。每段从 M 开始，Z 结束，每组坐标前都写大写指令，去掉代码围栏。」若仍然重稿、空白，或声称有书却只见三角，停止让它编坐标。
 
-## 安装到 Codex
+1. **照着做一遍**。填完三格，点「生成提示词」。跳过第一段绘图提示。用文本编辑器打开 [options.json](examples/relay/options.json)，全选复制到画稿框，点「查看校样」。复现试验输入时，三格分别用 [brief.json](examples/relay/brief.json) 中三个值。
+2. 展开图下「让模型只选字母」，核对后复制给模型。只含简报、构思和风险。收到 `{"pick":"B"}` 时在图上比较 A 与 B，**不要把回复粘进画稿框**。没有模型也能自己挑。
+3. 本例由设计者绘制轮廓。A 是普通书本。第一次本地 Qwen3-4B 选 C，书签几乎碰底，尽管连通检查通过，我们放弃了它。加入两条尺寸要求后另一次选 B。D 的缺口浅。B 在纸面和长度间较合适，但单看书签无法说明交换，应用时配站名。[保存的两稿](examples/relay/drafts.json) 是回放。数值已大幅限定答案，模型没看图。
+4. **换成自己的形**。复制 options.json，保留 A 当原稿，另画两三个解法，写清各稿的可见差异和误读。练习时只改 B 的 `V56 L74 48 L82 56` 为 `V60 L74 52 L82 60`，同步改说明，比较下沿。换行业时重新找有依据的关系，别把同一本书换名交付。
 
-把 `skills/empty-space-logo-design/` 整个文件夹复制到你的 `$CODEX_HOME/skills/`；未配置 CODEX_HOME 时通常是 `~/.codex/skills/`。重新打开会话使客户端发现新 skill。
+## 只有生图模型或纸上草图
 
-PowerShell 示例（先将仓库克隆到本地，并在仓库目录执行）：
+~~~text
+为[名称]画两张独立黑白剪影。给[人]在[尺寸、场景]看。保留[动作]。
+A 用外轮廓，B 用中间的空隙。白底、同画幅、无字、无阴影或材质。不要画样机。
+~~~
 
-```powershell
-$codexSkillsDir = if ($env:CODEX_HOME) {
-  Join-Path $env:CODEX_HOME 'skills'
-} else {
-  Join-Path $env:USERPROFILE '.codex/skills'
-}
-New-Item -ItemType Directory -Path $codexSkillsDir -Force | Out-Null
-Copy-Item -LiteralPath './skills/empty-space-logo-design' -Destination $codexSkillsDir -Recurse
-```
+用 Inkscape 等矢量编辑器导入自己的图，锁住底图，在新层用贝塞尔工具沿关键转折重画闭合面。或先用「路径 → 位图描摹」单次亮度截断，再移开结果检查。清掉背景、杂点和重复边，修正孔洞。隐藏原图，确认只剩填色路径。中文对照正确字样逐字核查，确认字体许可。
 
-如果目标 skill 已存在，请先对照已有内容再更新。其他兼容助手可使用其文档规定的 skill 目录。
+复制画板作 A/B 和删减版，导出实际尺寸黑白小图对照。保留可编辑源文件，另存去掉底图的纯路径 SVG、透明 PNG 和深底用的白色版。重开检查透明、轮廓和最细缝。复杂字标可以全程留在编辑器里。
 
-## 使用
+工作台只收受限 JSON，不能导入图片或整份 SVG。要转入，按 [路径规则](RUN.md) 把简化后的单色轮廓重画在百格坐标中，复制每稿路径数据到 path，填好 idea 和 risk。不能直接套用带变换、相对指令或描边的 d 值。
 
-```text
-使用 $empty-space-logo-design。先研究我提供的网站截图与品牌资料，
-再为这个品牌设计简约、有辨识度的标志。请说明哪些是来源事实，
-哪些是你的设计判断；先做概念，选定后再精修和验证实际尺寸。
-```
+## 一笔能承担什么
 
-也可以只要求研究简报、生成提示词、评稿或精修。查看 [SKILL.md](skills/empty-space-logo-design/SKILL.md) 和其中按需加载的参考文件。
+![白字字形删减实验](examples/last-stroke/compare.png)
 
-## 来源与方法边界
+左边中横像翻页，中间拉平，右边去撇后容易读成「日」。[打开解压后的字形实验](examples/last-stroke/index.html)。这是项目名称练习，小尺寸另画。另看[燕递的信封与状态栏](examples/swift/index.html)和[渡间的水道反例](examples/ferry/bend.png)。两者都是虚构练习。
 
-资料以 MUJI 官方访谈、原设计研究所的 HAKKIN 和 SIMOSE 项目说明等一手网页为基础，列于 [sources.md](skills/empty-space-logo-design/references/sources.md)。只提供短释义与链接，不复刻成品或转载整本著作。
+从[原研哉在 MUJI 的访谈](https://www.muji.com/my/flagship/huaihai755/archive/hara.html)看如何把解释的余地留给使用者。从日本设计中心[大和](https://www.ndc.co.jp/en/projects/yamato/)和 [SIMOSE](https://www.ndc.co.jp/en/projects/simose/) 等团队项目追问，哪一处关系不能删，放回现场还看得见吗？[六个实验与团队出处](skills/empty-space-logo-design/references/field-notes.md) · [来源边界](skills/empty-space-logo-design/references/sources.md)。这些练习是独立推导，无官方关联或背书，不能证明水平等同。
 
-本仓库的反馈诊断、图像保真、文件交付和尺寸验证步骤，是独立实践总结。它们不应被称为原研哉的原话、官方规范或其完整内部工作流程。本项目不与原研哉、MUJI 或原设计研究所存在官方关联。
-
-## 验证
-
-结构验证使用 skill-creator 的 `quick_validate.py`；行为验证采用独立助手的无 skill 基线与加载 skill 后的情境检查。详细范围、结果与限制记录在 [VALIDATION.md](VALIDATION.md)。结构通过不等于审美效果保证。
-
-## License
-
-原创 skill 指令与文档采用 [MIT License](LICENSE)。链接到的第三方资料及其品牌、图像、商标不在此授权范围内。
+页面不自动发送或保存。聊天粘贴、云端模型和同步目录会改变资料可见范围。[Codex 安装、隐私、依赖与许可](RUN.md) · 原创文件沿用 [MIT](LICENSE)。使用前另核相似标志、字体和商标。

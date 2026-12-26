@@ -1,0 +1,12 @@
+[
+  {
+    "idea": "无书签 / Plain spread",
+    "risk": "通用图书馆 / Generic library",
+    "path": "M7 19 Q27 15 46 29 V84 Q29 70 7 74 Z M54 29 Q73 15 93 19 V74 Q71 70 54 84 Z"
+  },
+  {
+    "idea": "书签下至 56，下面约 16 格纸面 / Tab to 56, about 16 units below",
+    "risk": "像两座楼 / Towers",
+    "path": "M7 19 Q27 15 46 29 V84 Q29 70 7 74 Z M54 29 Q60 24 66 22 V56 L74 48 L82 56 L82 19 Q88 18 93 19 V74 Q71 70 54 84 Z"
+  }
+]
