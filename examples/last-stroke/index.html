@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最后一笔，留不留？ · 留白 Logo 设计</title>
+<link rel="icon" href="icon-16.svg" type="image/svg+xml">
+<style>
+:root{--paper:#f7f6f0;--ink:#171a18;--muted:#525b56;--rule:#c6c9be;--spot:#a33922;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.6 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0 auto;padding:0 clamp(22px,5.5vw,80px);max-width:1570px}
+img{display:block}
+button,a{color:inherit;font:inherit;touch-action:manipulation;text-underline-offset:5px}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid var(--spot);outline-offset:4px}
+button:hover,a:hover{color:var(--spot)}
+header,footer,.brand,.cap,.meta,.sizes,.sizes>div,.paperbar,.topics{display:flex;justify-content:space-between;align-items:center}
+header{min-height:82px;border-bottom:1px solid var(--ink);gap:12px}
+.brand{gap:12px;font-weight:600;letter-spacing:.04em}
+.en,.code{font:12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+header a{font-size:14px;text-decoration:none}
+header a span{font-size:18px;margin-left:5px}
+.topics{gap:clamp(18px,3vw,48px)}
+main{display:grid;grid-template-columns:38% 1fr;gap:2% 6%;padding:clamp(32px,5.5vw,88px) 0 clamp(34px,4vw,64px)}
+.intro{align-self:center;max-width:460px}
+.kicker{color:var(--spot);margin:0 0 22px;display:flex;align-items:center;gap:15px}
+.kicker:before{content:"";height:1px;width:32px;background:currentColor}
+h1{font-family:var(--serif);margin:0 0 25px;font-weight:500;font-size:clamp(48px,5.35vw,82px);line-height:1.16;letter-spacing:.01em}
+h1 span{display:block}
+p{margin:0}
+.lead{font-size:16px;line-height:1.9;color:var(--muted);max-width:23em;text-wrap:pretty}
+.choices{margin-top:clamp(34px,4vw,64px);border-top:1px solid var(--ink)}
+.choices button{display:grid;align-items:center;gap:14px;grid-template-columns:34px 1fr auto;width:100%;border-bottom:1px solid var(--rule);min-height:68px}
+.choices .code{letter-spacing:.03em}
+.choices .arrow{width:25px;height:10px;visibility:hidden;position:relative}
+.arrow:after,.arrow:before{content:"";position:absolute;right:1px;top:50%;width:100%;height:1.5px;background:currentColor}
+.arrow:after{width:8px;height:8px;border:solid;border-width:1.5px 1.5px 0 0;transform:translateY(-40%) rotate(45deg);background:none}
+.choices button[aria-pressed="true"],.choices button[aria-pressed="true"] .code{color:var(--spot)}
+.choices button[aria-pressed="true"] .arrow{visibility:visible}
+.choice{font-size:18px}
+.board{margin:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.sheet{--edge:#858980;position:relative;min-height:440px;aspect-ratio:1.24;background:#ebeae2;display:grid;place-items:center;overflow:hidden}
+.sheet.reverse{background:#172e2a;color:#f7f6f0;--muted:#e3e8e3;--edge:#91aaa1}
+.paperbar{padding:16px 24px;position:absolute;inset:0 0 auto;z-index:1}
+.mode{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+.mode:before{content:"";width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1px solid currentColor}
+.reverse .mode:hover{color:#fff;text-decoration:underline}
+.reverse .mode:focus-visible{outline-color:#fff}
+.art{width:min(52%,365px);aspect-ratio:1;position:relative}
+.art>img{width:100%;height:100%}
+.reverse .art img{filter:brightness(0) invert(1)}
+.reverse .art img[src="reverse.svg"]{filter:none}
+.art i{position:absolute;width:11px;height:11px;opacity:.75;border:solid var(--edge);pointer-events:none;inset:-3px auto auto -3px;border-width:1px 0 0 1px}
+.art i:nth-child(2){inset:-3px -3px auto auto;transform:rotate(90deg)}
+.art i:nth-child(3){inset:auto -3px -3px auto;transform:rotate(180deg)}
+.art i:nth-child(4){inset:auto auto -3px -3px;transform:rotate(-90deg)}
+.meta{position:absolute;inset:auto 24px 19px;gap:12px}
+figcaption{padding-top:22px}
+.cap{gap:18px;align-items:baseline;margin-bottom:7px}
+.cap strong{font-size:19px;font-weight:500}
+#note{font-size:15px;color:var(--muted);min-height:3.3em;max-width:39em}
+section{border-top:1px solid var(--ink);padding:32px 0 50px;display:grid;grid-template-columns:38% 1fr;gap:6%}
+h2{font-family:var(--serif);font-weight:500;margin:0 0 10px;font-size:30px}
+.sizes{gap:8px 22px;align-items:center}
+.sizes>div{gap:14px;flex-wrap:wrap;min-height:52px}
+.sizes .en{white-space:nowrap;letter-spacing:.03em}
+.apps{display:grid;gap:18px}
+.apps p{font-size:14px;color:var(--muted);max-width:40em}
+footer{gap:18px;border-top:1px solid var(--rule);padding:25px 0 38px;font-size:14px;flex-wrap:wrap}
+@media(max-width:1010px){
+  .sheet{aspect-ratio:1;min-height:360px}
+  .art{width:58%}
+  .sizes>div{flex-direction:column;align-self:stretch;justify-content:end}
+}
+@media(max-width:760px){
+  header{min-height:64px}
+  header .en,.intro .kicker{display:none}
+  .brand{font-size:14px;gap:8px}
+  main{display:contents}
+  body{padding:0 clamp(20px,5.6vw,34px)}
+  .intro{display:contents}
+  h1{font-size:clamp(26px,9.45vw,53px);line-height:1.25;letter-spacing:0;margin:32px 0 12px}
+  h1 span{display:inline}
+  .lead{font-size:15px;line-height:1.75;max-width:27em}
+  .choices{display:flex;margin:24px 0 16px;padding:0;justify-content:space-between;gap:8px}
+  .choices button{display:flex;justify-content:center;gap:7px;width:auto;min-height:52px;flex:auto}
+  .choices button[aria-pressed="true"]{border-color:var(--spot)}
+  .choices .arrow{display:none}
+  .choice{font-size:15px}
+  .choices .code{font-size:11px}
+  .sheet{min-height:0;aspect-ratio:1.1;max-height:465px}
+  .art{width:min(57%,306px)}
+  .art i{width:8px;height:8px}
+  .paperbar{padding:6px 15px}
+  .meta{inset:auto 15px 14px}
+  .meta,.paperbar .code{font-size:10px}
+  figcaption{padding:17px 0 28px}
+  .cap strong{font-size:17px}
+  #note{font-size:14px;min-height:4.8em}
+  section{display:block;padding:25px 0 30px}
+  h2{font-size:26px;margin-bottom:5px}
+  .sizes{margin-top:20px;gap:8px}
+  .sizes .en{font-size:11px}
+  .sizes>div{gap:11px}
+  footer{padding-top:19px}
+}
+@media(max-width:359px){.choices .code{display:none}.choice{font-size:14px}.lead{font-size:14px}footer .en{font-size:11px}}
+@media print{.mode,header a,footer a{display:none}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon-24.svg" alt="" width="24" height="24">留白 Logo 设计</div>
+  <div class="topics"><span lang="en" class="en">Form study &nbsp; / &nbsp; 01</span><a href="mark.svg" target="_blank" rel="noopener">查看主稿 <span aria-hidden="true">↗</span></a></div>
+</header>
+<main>
+  <div class="intro">
+    <p lang="en" class="kicker en">The last stroke</p>
+    <h1>最后一笔，<span>留不留？</span></h1>
+    <p class="lead">先读这个字，再看它在做什么。<br>切换三张稿，哪一笔改变了读法？</p>
+    <div role="group" class="choices" aria-label="切换比较稿">
+      <button data-plate="mark" aria-pressed="true"><span class="code">01</span><span class="choice">翻起中横</span><span class="arrow"></span></button>
+      <button data-plate="flat" aria-pressed="false"><span class="code">02</span><span class="choice">拉平中横</span><span class="arrow"></span></button>
+      <button data-plate="without" aria-pressed="false"><span class="code">03</span><span class="choice">去掉首撇</span><span class="arrow"></span></button>
+    </div>
+    <noscript><a href="flat.svg">拉平稿</a> · <a href="without.svg">去撇稿</a> · <a href="reverse.svg">主稿反白</a></noscript>
+  </div>
+  <figure class="board">
+    <div class="sheet">
+      <div class="paperbar"><span id="counter" class="code" lang="en">01 / 03</span><button class="mode" aria-pressed="false">反白</button></div>
+      <div class="art"><i></i><i></i><i></i><i></i><img src="mark.svg" id="proof" alt="方框外上方有一撇，两处内白的对角微弯"></div>
+      <div class="meta en" lang="en"><span id="label">Primary</span><span>112 × 112 U</span></div>
+    </div>
+    <figcaption aria-live="polite" aria-atomic="true">
+      <div class="cap"><strong id="title">一张纸，翻到一半。</strong><span class="code" id="type">主稿</span></div>
+      <p id="note">上方一撇与方框隔开。中横两端略收，弧线从左下走向右上。我想让人先读到「白」，再想到纸页。</p>
+    </figcaption>
+  </figure>
+</main>
+<section aria-labelledby="actual">
+  <div><h2 id="actual">缩小之后</h2><p class="en" lang="en">Actual CSS size &nbsp; / &nbsp; Primary</p></div>
+  <div class="apps">
+    <div class="sizes">
+      <div><img src="icon-16.svg" alt="16 像素用途版" width="16" height="16"><span class="en">16 px</span></div>
+      <div><img src="icon-24.svg" alt="24 像素用途版" width="24" height="24"><span class="en">24 px</span></div>
+      <div><img src="mark.svg" alt="32 像素主稿" width="32" height="32"><span class="en">32 px</span></div>
+      <div><img src="mark.svg" alt="48 像素主稿" width="48" height="48"><span class="en">48 px</span></div>
+    </div>
+    <p>看上方那条缝。16 和 24 像素各画了一版，调整了首撇、弧度和边距，避免墨色连成一块。32 和 48 像素直接使用主稿。请在浏览器缩放 100% 时观察。</p>
+  </div>
+</section>
+<footer><span class="en" lang="en">Empty Space &nbsp; / &nbsp; Type study</span><div class="topics"><a href="mark.svg" target="_blank" rel="noopener">主稿 SVG</a><a href="mark.png" target="_blank" rel="noopener">透明 PNG</a></div></footer>
+<script>
+const $=s=>document.querySelector(s)
+const plates={
+  mark:['01','Primary','主稿','一张纸，翻到一半。',$('#note').textContent,$('#proof').alt],
+  flat:['02','Control','对照稿','字留住了，动作轻了。','首撇与外框都没变。拉平中横后，两个矩形的内白变得规整。值得保留的是那道弧，还是这样更利落？','上方有一撇，中横变直，两处内白都是矩形'],
+  without:['03','Counterexample','反例','少一撇，可能换了一个字。','从主稿拿掉首撇，保留弯曲的中横。现在它容易读成「日」。这笔看似游离，却承担着认字的工作。','主稿拿掉首撇，只剩中横微弯的方框']
+}
+let current='mark',reverse=false
+function render(){
+  const [n,english,kind,heading,detail,alt]=plates[current]
+  document.querySelectorAll('[data-plate]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plate===current)))
+  $('.mode').setAttribute('aria-pressed',String(reverse))
+  $('.sheet').classList.toggle('reverse',reverse)
+  $('#proof').src=(reverse&&current==='mark'?'reverse':current)+'.svg'
+  $('#proof').alt=alt+(reverse?'，反白显示':'')
+  $('#counter').textContent=n+' / 03'
+  $('#label').textContent=english
+  $('#title').textContent=heading
+  $('#note').textContent=detail
+  $('#type').textContent=kind
+}
+document.querySelectorAll('[data-plate]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.plate;render()}))
+$('.mode').addEventListener('click',()=>{reverse=!reverse;render()})
+</script>
+</body>
+</html>

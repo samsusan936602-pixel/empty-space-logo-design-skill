@@ -9,6 +9,8 @@ description: Use when researching or refining minimalist brand marks, meaningful
 
 这是参考公开资料形成的独立实践流程，不是原研哉本人、研究所的官方 skill，也不声称还原其完整工作方法。涉及其思想时阅读 [来源与方法边界](references/sources.md)；用高层设计原则指导原创，不把模仿某个成品当作目标。
 
+开始画之前，从[六个观察实验](references/field-notes.md)中选一个能推翻当前想法的测试。已有选稿时，优先检查必须保留的关系。
+
 ## 先确定当前任务
 
 - 以用户最新明确指令为准。用户说“从零、之前不考虑”时，清除旧方向和旧禁止项。未被撤销且不冲突的品牌名称、业务等事实可保留；配色、参考对象等出现冲突时以新指令为准，不机械继承旧项目。
