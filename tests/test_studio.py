@@ -32,6 +32,23 @@ class Studio(unittest.TestCase):
         self.assertEqual(r.returncode == 0, ok, r.stderr)
         return r.stdout.decode().strip().split()[-1] if ok else None
 
+    def test_counts(self):
+        self.cli("inspect", DATA, "B", "--parts", "2", "--holes", "0")
+        self.cli("inspect", EX/"bend.json", "B", "--parts", "2", "--holes", "0")
+        self.cli("inspect", EX/"bend.json", "C", "--parts", "2", "--holes", "0", ok=False)
+        self.cli("inspect", DATA, "D", ok=False)
+        self.cli("inspect", DATA, "C", "--parts", "2", ok=False)
+        base = json.loads(DATA.read_text(encoding="utf8"))
+        base[0]["path"] = "M10 10 H90 V90 H10 Z M25 25 H75 V75 H25 Z"
+        f = self.dir/"variants.json"
+        f.write_text(json.dumps(base))
+        self.cli("inspect", f, "A", "--parts", "1", "--holes", "1")
+        self.cli("inspect", f, "A", "--holes", "0", ok=False)
+        base[0]["path"] = "M10 10 H90 V90 H10 Z M49 25 H51 V75 H49 Z"
+        f.write_text(json.dumps(base))
+        self.cli("inspect", f, "A", "--holes", "1", ok=False)
+
+
     def test_lock_and_export(self):
         h = self.cli("proof", DATA, "board")
         self.cli("lock", "board", "D", h, "bad", ok=False)
@@ -93,6 +110,10 @@ class Studio(unittest.TestCase):
                     self.end_headers()
                     return
                 content = DATA.read_text(encoding="utf8") if self.path.startswith("/v1/") else "test-only"
+                if self.path.startswith("/choose/"):
+                    content = '{"pick":"C"}'
+                if self.path.startswith("/wrong/"):
+                    content = '{"pick":"D"}'
                 self.send_response(200)
                 self.end_headers()
                 self.wfile.write(json.dumps({"choices":[{"message":{"content":content}}]}).encode())
@@ -121,6 +142,15 @@ class Studio(unittest.TestCase):
                 self.assertEqual(set(body), {"messages","model"})
                 self.assertNotIn("never-send-this",str(body))
                 self.assertEqual(json.loads((self.dir/"answer").read_bytes()),json.loads(DATA.read_bytes()))
+                for route, ok in [("wrong", False), ("choose", True)]:
+                    self.cli("ask", BRIEF, "pair", "--base", url+"/"+route, "--model", "mock",
+                             "--options", DATA, "--schema", ok=ok)
+                    body = seen[-1][2]
+                    self.assertNotIn("M10 16", str(body))
+                    self.assertIn("两个相向", str(body))
+                    schema = body["response_format"]["json_schema"]["schema"]
+                    self.assertEqual(schema["properties"]["pick"]["enum"], ["B","C"])
+                self.assertEqual(json.loads((self.dir/"pair").read_bytes()), json.loads(DATA.read_bytes())[::2])
             finally:
                 server.shutdown()
                 t.join()

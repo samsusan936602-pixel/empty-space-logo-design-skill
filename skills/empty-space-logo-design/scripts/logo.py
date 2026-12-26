@@ -70,7 +70,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def ask(a, message):
+def ask(a, message, schema):
     u = urlsplit(a.base)
     check(u.hostname and u.username is None and not u.query and not u.fragment
           and not re.search(r"[\s\\]", a.base), "use a clean API base URL")
@@ -80,7 +80,7 @@ def ask(a, message):
     data = {"model": a.model, "messages": [{"role": "user", "content": message}]}
     if a.schema:
         data["response_format"] = {"type": "json_schema", "json_schema": {
-            "name": "marks", "strict": True, "schema": SCHEMA}}
+            "name": "marks", "strict": True, "schema": schema}}
     headers = {"Content-Type": "application/json"}
     if a.auth:
         key = os.environ.get("LOGO_API_KEY")
@@ -139,16 +139,48 @@ def drafts(items):
     return items
 
 
+def shortlist(brief, options):
+    # 只发送候选的描述和风险，路径留在本机。A 是用户保留的基准。
+    fields(brief, ("name", "use", "cue"))
+    drafts(options)
+    check(len(options) >= 3, "need a baseline and 2..3 alternatives")
+    labels = "ABCD"[1:len(options)]
+    notes = {label: {k: row[k] for k in ("idea", "risk")}
+             for label, row in zip("ABCD", options)}
+    message = ("以下是简报和设计者对轮廓的描述。你没有看到图。A 是原稿。"
+               f"从 {', '.join(labels)} 中选择一件最值得和 A 并排比较的变体。"
+               "依据用途和可观察的变化取舍。只返回 JSON 对象，pick 为单个大写字母。"
+               '例如 {"pick":"B"}。\n' + dump([brief, notes]).decode())
+    schema = {"type": "object", "additionalProperties": False, "required": ["pick"],
+              "properties": {"pick": {"type": "string", "enum": list(labels)}}}
+    return message, schema
+
+
+def selected(options, reply):
+    fields(reply, ("pick",))
+    label = reply["pick"]
+    check(label in list("ABCD"[1:len(options)]), "invalid alternative")
+    return [options[0], options["ABCD".index(label)]]
+
+
 def request(a):
-    message = prompt(decode(read(a.brief)))
+    brief = decode(read(a.brief))
+    if a.options:
+        options = decode(read(a.options))
+        message, schema = shortlist(brief, options)
+    else:
+        message, schema = prompt(brief), SCHEMA
     if a.command == "prompt":
         print(message)
         return
     check(not a.out.exists(), "use a new destination")
-    items = ask(a, message)
+    reply = ask(a, message, schema)
+    items = selected(options, reply) if a.options else reply
     board(dump(items))
     with a.out.open("xb") as f:
         f.write(dump(items))
+    if a.options:
+        print("Original A vs option", reply["pick"], "shown as B")
     print("Saved drafts. Continue with proof.")
 
 
@@ -158,6 +190,7 @@ def parser():
     for name in ("prompt", "ask"):
         p = commands.add_parser(name)
         p.add_argument("brief", type=Path)
+        p.add_argument("--options", type=Path)
         p.set_defaults(run=request)
     p.add_argument("out", type=Path)
     p.add_argument("--base", required=True)
@@ -254,6 +287,44 @@ def package(a):
     print("Verified", pick, digest(assets["mark.svg"]))
 
 
+def regions(mask, ink):
+    """Four neighbours. Count only enclosed regions for the background."""
+    w, h = mask.size
+    pixels = {(x, y) for y in range(h) for x in range(w) if bool(mask.getpixel((x, y))) == ink}
+    areas = []
+    while pixels:
+        todo = [pixels.pop()]
+        area, edge = 0, False
+        while todo:
+            x, y = todo.pop()
+            area += 1
+            edge |= x in (0, w-1) or y in (0, h-1)
+            for pt in ((x-1,y), (x+1,y), (x,y-1), (x,y+1)):
+                if pt in pixels:
+                    pixels.remove(pt)
+                    todo.append(pt)
+        if ink or not edge:
+            areas.append(area)
+    return sorted(areas)
+
+
+def inspect_mark(a):
+    items = drafts(decode(read(a.source)))
+    index = "ABCD".index(a.pick)
+    check(index < len(items), "unknown selection")
+    d = items[index]["path"]
+    ok = True
+    for size in (16, 24, 32, 128):
+        alpha = render(d, size).getchannel("A")
+        mask = alpha.point(lambda x: 255 if x >= 128 else 0)
+        parts, holes = regions(mask, True), regions(mask, False)
+        print(f"{size}px parts={len(parts)} holes={len(holes)} "
+              f"smallest_ink={min(parts)} smallest_hole={min(holes, default=0)}")
+        ok &= (a.parts is None or a.parts == len(parts)) and (a.holes is None or a.holes == len(holes))
+    check(ok, "shape count differs from requested values")
+
+
+
 def main():
     cli, commands = parser()
     for name, func in (("proof", proof), ("lock", lock), ("export", package), ("verify", package)):
@@ -265,6 +336,13 @@ def main():
         if name != "proof":
             p.add_argument("token")
         p.add_argument("out", type=Path)
+    inspect_parser = commands.add_parser("inspect")
+    inspect_parser.add_argument("source", type=Path)
+    inspect_parser.add_argument("pick", choices=list("ABCD"))
+    for name in ("parts", "holes"):
+        inspect_parser.add_argument("--" + name, type=int)
+    inspect_parser.set_defaults(run=inspect_mark)
+
     a = cli.parse_args()
     try:
         a.run(a)
